@@ -1,10 +1,26 @@
 # Quantitative Factor Research
 
+**[Coding Journey — Portfolio Hub](https://lakshsuri.github.io/coding-journey/#projects) · [Live Application](https://quantitative-factor-research-lab.streamlit.app/) · [Technical Report](research/technical_report.md) · [Research Datasets](results/data) · [Research Figures](results/figures)**
+
 Can a linear model recover an exposure that changes halfway through a sample?
 
 The experiment generates synthetic monthly excess returns with known exposures.
 Use Python 3.12 or 3.14 in a virtual environment.
 Run `python -m pip install -r requirements.txt` to install the dependencies.
+
+## Research infrastructure
+
+| Component | Recorded scope |
+|---|---:|
+| Interactive workspaces | 8 |
+| Automated tests | 94 |
+| Experimental datasets | 14 |
+| Research figures | 8 |
+| Synthetic monthly observations | 240 |
+| Explanatory factors | 4 |
+| Bootstrap replicates | 200 |
+| Structural break candidates | 221 |
+| Out-of-sample forecasts | 180 |
 
 ## Estimation
 
