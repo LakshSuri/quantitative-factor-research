@@ -34,3 +34,13 @@ for name,color in zip(cols,COLORS):
 chart(fig,d.columns[0],unit,"y" if i in (0,2,4,5,7) else "")
 table(d,key)
 st.caption("Synthetic observations · Educational research")
+
+with st.expander("Recorded baseline · seed 42"):
+    st.caption("Fixed settings · 60 training months · 12-month blocks")
+    for folder,ext in [("figures","png"),("data","csv")]:
+        path = ROOT/f"results/{folder}/{key}.{ext}"
+        if ext == "png":
+            st.image(str(path),width="stretch")
+        st.download_button("Baseline "+ext.upper(),path.read_bytes(),path.name)
+    report = ROOT/"research/technical_report.md"
+    st.download_button("Technical report",report.read_bytes(),report.name)
