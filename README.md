@@ -44,3 +44,80 @@ Run `python -m pytest -q` to compare the tables with fresh calculations.
 
 [MIT](LICENSE). The [bundled font](static/barlow-condensed-LICENSE.txt)
 retains its own license.
+
+## Statistical diagnostics
+
+The Factor Exposures workspace includes an advanced diagnostics
+panel with configurable lag lengths and structural break dates.
+
+| Method | Research objective |
+|---|---|
+| Ordinary least squares | Estimate factor sensitivities |
+| HC1 covariance | Account for unequal residual variance |
+| Newey–West covariance | Examine dependence-adjusted uncertainty |
+| Variance inflation factors | Measure factor redundancy |
+| Principal components | Examine common variation |
+| Ljung–Box statistics | Investigate residual dependence |
+| Structural break scan | Evaluate coefficient stability |
+| Circular block bootstrap | Examine sampling sensitivity |
+
+## Additional research findings
+
+The baseline experiment reveals a difference between pooled
+and time-varying exposure estimates.
+
+The structural stability experiment examines 221 candidate
+break dates and identifies month 118 as the best-fitting
+start of the second regime. The simulated change occurs
+at month 121.
+
+The fitted market exposure increases from approximately
+0.7335 to 1.3085 when the sample is divided at the known
+change date.
+
+The results are specific to the synthetic data-generating
+process and recorded random seed.
+
+## Diagnostic datasets
+
+- [Robust inference](results/data/diagnostic_inference.csv)
+- [Factor correlations](results/data/diagnostic_correlation.csv)
+- [Variance inflation factors](results/data/diagnostic_vif.csv)
+- [Residual dependence](results/data/diagnostic_serial.csv)
+- [Structural stability](results/data/diagnostic_breaks.csv)
+- [Selected break](results/data/diagnostic_chosen.csv)
+
+## Repository architecture
+
+| Module | Responsibility |
+|---|---|
+| panel.py | Synthetic observations |
+| regression.py | Factor estimation and attribution |
+| rolling.py | Historical evaluation |
+| diagnostics.py | Principal components and bootstrap |
+| inference.py | Robust inference and structural stability |
+| experiments.py | Baseline research datasets |
+| diagnostic_study.py | Statistical experiments |
+| figures.py | Recorded research visualizations |
+| dashboard.py | Shared interface components |
+| diagnostics_view.py | Interactive statistical diagnostics |
+| app.py | Application navigation and execution |
+
+## Reproduce statistical experiments
+
+Run `python diagnostic_study.py` to regenerate the six
+additional statistical datasets.
+
+Run `python -m pytest -q` to validate numerical calculations,
+dataset reproducibility, application behavior and documentation.
+
+## Research limitations
+
+All observations are synthetic. Statistical estimates depend
+on the specified model, window length and simulation parameters.
+
+The structural break analysis is retrospective. Forecast
+comparisons use preceding observations only.
+
+The project is intended for statistical education and
+computational research.
