@@ -1,0 +1,30 @@
+import streamlit as st
+import plotly.graph_objects as go
+from experiments import ROOT,SPEC,study
+from dashboard import sidebar,hero,chart,line,metrics,table,COLORS
+
+st.set_page_config(page_title="Quantitative Factor Research",layout="wide")
+st.html(ROOT/"static/laboratory.css")
+
+pages = [row[0] for row in SPEC[:3]]
+page,seed = sidebar(pages)
+i = pages.index(page)
+_,key,cols,unit,description = SPEC[i]
+hero(f"{i+1:02}",page,page if i else "Quantitative Factor Research",description)
+
+@st.cache_data(max_entries=32)
+def calculate(i,seed,window,block):
+    return study(i,seed,window,block)
+
+d = calculate(i,seed,60,12)
+metrics({"Rows":len(d),"Seed":seed,"Series":len(cols)})
+fig = go.Figure()
+for name,color in zip(cols,COLORS):
+    x = d.iloc[:,0]
+    if i in (1,6):
+        fig.add_bar(x=x,y=d[name],name=name,marker_color=color)
+    else:
+        fig.add_trace(line(x,d[name],name,color))
+chart(fig,d.columns[0],unit,"y" if i in (0,2,4,5,7) else "")
+table(d,key)
+st.caption("Synthetic observations · Educational research")
