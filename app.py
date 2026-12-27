@@ -1,4 +1,5 @@
 import streamlit as st
+from diagnostics_view import diagnostics_view
 import plotly.graph_objects as go
 from experiments import ROOT,SPEC,study
 from dashboard import sidebar,hero,chart,line,metrics,table,COLORS
@@ -44,3 +45,13 @@ with st.expander("Recorded baseline · seed 42"):
         st.download_button("Baseline "+ext.upper(),path.read_bytes(),path.name)
     report = ROOT/"research/technical_report.md"
     st.download_button("Technical report",report.read_bytes(),report.name)
+
+
+if i == 1:
+    st.divider()
+
+    if st.checkbox(
+        "Show advanced statistical diagnostics",
+        key="advanced_diagnostics"
+    ):
+        diagnostics_view(seed)
