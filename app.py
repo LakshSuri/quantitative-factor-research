@@ -6,7 +6,7 @@ from dashboard import sidebar,hero,chart,line,metrics,table,COLORS
 st.set_page_config(page_title="Quantitative Factor Research",layout="wide")
 st.html(ROOT/"static/laboratory.css")
 
-pages = [row[0] for row in SPEC[:3]]
+pages = [row[0] for row in SPEC[:5]]
 page,seed = sidebar(pages)
 i = pages.index(page)
 _,key,cols,unit,description = SPEC[i]
@@ -16,7 +16,10 @@ hero(f"{i+1:02}",page,page if i else "Quantitative Factor Research",description)
 def calculate(i,seed,window,block):
     return study(i,seed,window,block)
 
-d = calculate(i,seed,60,12)
+window = 60
+if i in (3,4):
+    window = st.select_slider("Training months",[24,36,60,90,120],value=60)
+d = calculate(i,seed,window,12)
 metrics({"Rows":len(d),"Seed":seed,"Series":len(cols)})
 fig = go.Figure()
 for name,color in zip(cols,COLORS):
